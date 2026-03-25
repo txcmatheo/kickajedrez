@@ -1,256 +1,257 @@
-# 🎮 Rock Paper Scissors - Multiplayer Game con OAuth Kick
+# ♟️ Chess - Multiplayer Online Chess with OAuth Kick
 
-Un juego web multijugador de Piedra, Papel o Tijera con autenticación OAuth2 de Kick, soporte para espectadores y formato Best of 3.
+A real-time multiplayer chess game with OAuth2 authentication from Kick, spectator support, and live game tracking.
 
-## 🎯 Características
+## 🎯 Features
 
-✅ **Autenticación OAuth2 Kick** - Integración completa con OAuth2 + PKCE
-✅ **Lobbies Multijugador** - Crear y unirse a salas de juego
-✅ **Comunicación en Tiempo Real** - Socket.IO para actualizaciones instantáneas
-✅ **Formato Best of 3** - Primer jugador en ganar 2 rondas gana el partida
-✅ **Modo Espectador** - Ver juegos en directo sin participar
-✅ **Elecciones Ocultas** - Los espectadores ven "?" hasta que se revelen
-✅ **Puntuación en Vivo** - Actualizaciones de puntuación en tiempo real
-✅ **Gestión de Salas** - Crear, unirse y salir de salas dinámicamente
+- ✅ **OAuth2 Kick Authentication** - Complete OAuth2 + PKCE integration
+- ✅ **Multiplayer Lobbies** - Create and join game rooms
+- ✅ **Real-Time Communication** - Socket.IO for instant updates
+- ✅ **Live Chess Moves** - Real-time move validation and updates
+- ✅ **Spectator Mode** - Watch games live without participating
+- ✅ **Spectator Hidden Moves** - Spectators see "?" until moves are revealed
+- ✅ **Live Score Tracking** - Real-time score updates
+- ✅ **Room Management** - Create, join, and leave rooms dynamically
 
-## 📋 Requisitos Previos
+## 📋 Prerequisites
 
-- Node.js (v14 o superior)
+- Node.js (v14 or higher)
 - npm
-- Una aplicación registrada en Kick OAuth
+- A registered application on Kick OAuth
 
-## 🔐 Configuración de OAuth Kick
+## 🔐 Kick OAuth Setup
 
-### Registro en Kick
-1. Accede a [Kick Developer Console](https://id.kick.com/)
-2. Registra una nueva aplicación OAuth2
-3. Obtén tu `CLIENT_ID` y `CLIENT_SECRET`
-4. Configura el URI de redirección:
-   - Producción: `https://TU_BACKEND/auth/kick/callback`
+### Register on Kick
+1. Access [Kick Developer Console](https://id.kick.com/)
+2. Register a new OAuth2 application
+3. Get your `CLIENT_ID` and `CLIENT_SECRET`
+4. Configure the redirect URI:
+   - Production: `https://YOUR_BACKEND/auth/kick/callback`
    - Local: `http://localhost:3000/auth/kick/callback`
 
-### Variables de Entorno
+### Environment Variables
 
-Crea un archivo `.env` o establece las siguientes variables de entorno:
+Create a `.env` file or set the following environment variables:
 
 ```bash
-# Credenciales OAuth
-KICK_CLIENT_ID="tu_client_id"
-KICK_CLIENT_SECRET="tu_client_secret"
-# Debe coincidir con lo registrado en Kick (backend)
-KICK_REDIRECT_URI="https://TU_BACKEND/auth/kick/callback"
+# OAuth Credentials
+KICK_CLIENT_ID="your_client_id"
+KICK_CLIENT_SECRET="your_client_secret"
+# Must match what you registered on Kick (backend)
+KICK_REDIRECT_URI="https://YOUR_BACKEND/auth/kick/callback"
 
-# Frontend (Vercel) para redirigir al usuario luego del login
-APP_ORIGIN="https://TU_FRONTEND.vercel.app"
+# Frontend (Vercel) to redirect user after login
+APP_ORIGIN="https://YOUR_FRONTEND.vercel.app"
 
-# Scopes (opcional - por defecto)
+# Scopes (optional - default)
 KICK_SCOPE="user:read channel:read channel:write chat:write streamkey:read events:subscribe moderation:ban kicks:read"
 
-# Endpoints OAuth (opcional - por defecto)
+# OAuth Endpoints (optional - default)
 KICK_AUTH_URL="https://id.kick.com/oauth/authorize"
 KICK_TOKEN_URL="https://id.kick.com/oauth/token"
 KICK_USERINFO_URL="https://api.kick.com/public/v1/users"
 ```
 
-**Nota**: El servidor usa PKCE (Proof Key for Code Exchange) para máxima seguridad.
+**Note**: The server uses PKCE (Proof Key for Code Exchange) for maximum security.
 
-## 🚀 Instalación y Ejecución
+## 🚀 Installation and Execution
 
-1. Navega al directorio del proyecto:
+1. Navigate to the project directory:
 ```bash
-cd "JUEGO KICK"
+cd "ajedrez"
 ```
 
-2. Instala las dependencias:
+2. Install dependencies:
 ```bash
 npm install
 ```
 
-3. Inicia el servidor:
+3. Start the server:
 ```bash
 npm start
 ```
-o
+or
 ```bash
 node server.js
 ```
 
-4. Abre tu navegador en:
+4. Open your browser at:
 ```
 http://localhost:3000
 ```
 
-## 🚀 Despliegue Online (Vercel + Backend)
+## 🚀 Online Deployment (Vercel + Backend)
 
-Para ejecutar en una URL pública, usa Vercel solo para el frontend y un host Node para el backend (Socket.IO).
-Lee `DEPLOYMENT.md` y configura `config.js` + variables de entorno.
+To run on a public URL, use Vercel for the frontend and a Node host for the backend (Socket.IO).
+Read `DEPLOYMENT.md` and configure `config.js` + environment variables.
 
-## 🎮 Cómo Jugar
+## 🎮 How to Play
 
-### Para Jugadores:
-1. **Inicia Sesión** - Haz clic en "Login with Kick" o ingresa un nombre de usuario
-2. **Únete al Lobby** - Ve las salas disponibles o crea una nueva
-3. **Elige** - Selecciona Piedra (🪨), Papel (📄) o Tijeras (✂️)
-4. **Revela** - Ambos jugadores deben elegir antes de revelar
-5. **Gana** - ¡Sé el primero en ganar 2 rondas!
+### For Players:
+1. **Login** - Click "Login with Kick" or enter a username
+2. **Join Lobby** - View available rooms or create a new one
+3. **Play Chess** - Make your moves using standard chess rules
+4. **Checkmate** - Capture the enemy king to win!
+5. **Win** - Be the first to checkmate your opponent
 
-### Para Espectadores:
-1. **Inicia Sesión** - Igual que los jugadores
-2. **Únete como Espectador** - Accede a una sala en modo espectador
-3. **Observa** - Las elecciones aparecen como "?" hasta que se revelen
-4. **Sigue el Juego** - Ve en tiempo real los puntos y el progreso
+### For Spectators:
+1. **Login** - Same as players
+2. **Join as Spectator** - Access a room in spectator mode
+3. **Watch** - Moves appear as "?" until revealed
+4. **Follow the Game** - Watch the game state in real-time
 
-## 📏 Reglas del Juego
+## 📏 Chess Rules
 
-- **Piedra** vence a **Tijeras**
-- **Papel** vence a **Piedra**
-- **Tijeras** vence a **Papel**
-- **Empate** si ambos eligen lo mismo
+- **Pawn**: Moves forward 1 square (2 from start), captures diagonally
+- **Rook**: Moves horizontally or vertically any distance
+- **Knight**: Moves in L-shape (2+1), only piece that can jump
+- **Bishop**: Moves diagonally any distance
+- **Queen**: Moves horizontally, vertically, or diagonally any distance
+- **King**: Moves 1 square in any direction
+- **Check**: King is threatened
+- **Checkmate**: King is threatened with no legal moves
 
-## 📁 Estructura de Archivos
+## 📁 File Structure
 
 ```
-JUEGO KICK/
-├── server.js               # Servidor Express con Socket.IO
-├── index.html              # Cliente principal de la aplicación
-├── rock_paper_scissors.html # Cliente alternativo de R.P.S
-├── config.js               # Configuración de frontend (backend URL)
-├── package.json            # Dependencias del proyecto
-├── package-lock.json       # Lock file de dependencias
-├── .env.example            # Variables de entorno de ejemplo
-├── vercel.json             # Configuración de deploy estático en Vercel
-├── DEPLOYMENT.md           # Guía de despliegue
-└── README.md               # Este archivo
+ajedrez/
+├── server.js               # Express server with Socket.IO
+├── index.html              # Main application client
+├── ajedrez.html            # Alternative chess client
+├── config.js               # Frontend configuration (backend URL)
+├── package.json            # Project dependencies
+├── package-lock.json       # Lock file for dependencies
+├── .env.example            # Example environment variables
+├── vercel.json             # Static deploy configuration on Vercel
+├── DEPLOYMENT.md           # Deployment guide
+└── README.md               # This file
 ```
 
-## 🛠 Tecnologías Utilizadas
+## 🛠 Technologies Used
 
 - **Backend**: Node.js, Express.js, Socket.IO
 - **Frontend**: HTML5, CSS3, JavaScript Vanilla
-- **Autenticación**: OAuth2 + PKCE (Kick)
-- **Comunicación**: WebSockets (Socket.IO)
-- **Criptografía**: Node.js crypto module
+- **Authentication**: OAuth2 + PKCE (Kick)
+- **Communication**: WebSockets (Socket.IO)
+- **Cryptography**: Node.js crypto module
 
-## 📡 API de Socket.IO
+## 📡 Socket.IO API
 
-### Client → Server (Eventos Emitidos)
+### Client → Server (Emitted Events)
 
-| Evento | Parámetros | Descripción |
+| Event | Parameters | Description |
 |--------|-----------|-------------|
-| `joinLobby` | `username` | Unirse al lobby con un nombre de usuario |
-| `createRoom` | ninguno | Crear una nueva sala de juego |
-| `joinRoom` | `roomId`, `isSpectator` | Unirse a una sala existente como jugador o espectador |
-| `makeChoice` | `roomId`, `choice` | Enviar tu elección (rock, paper, scissors) |
-| `revealChoices` | `roomId` | Revelar y procesar resultados |
-| `nextRound` | `roomId` | Iniciar la siguiente ronda |
-| `resetGame` | `roomId` | Resetear puntuaciones y empezar de nuevo |
-| `leaveRoom` | `roomId` | Salir de la sala |
-| `getRooms` | ninguno | Solicitar lista de salas disponibles |
+| `joinLobby` | `username` | Join lobby with a username |
+| `createRoom` | none | Create a new game room |
+| `joinRoom` | `roomId`, `isSpectator` | Join an existing room as player or spectator |
+| `makeMove` | `roomId`, `move` | Send your chess move |
+| `resetGame` | `roomId` | Reset scores and start over |
+| `leaveRoom` | `roomId` | Leave the room |
+| `getRooms` | none | Request list of available rooms |
 
-### Server → Client (Eventos Recibidos)
+### Server → Client (Received Events)
 
-| Evento | Datos | Descripción |
+| Event | Data | Description |
 |--------|-------|-------------|
-| `roomsUpdate` | `{roomId: {...}}` | Lista actualizada de salas disponibles |
-| `roomUpdate` | `{roomId, room, yourRole}` | Estado de la sala ha cambiado |
-| `userJoined` | `{userId, username}` | Un nuevo usuario se unió al lobby |
-| `gameStart` | `room` | El juego comienza con 2 jugadores |
-| `playerReady` | `{roomId, readyCount, totalPlayers}` | Un jugador ha hecho su elección |
-| `bothPlayersReady` | `room` | Ambos jugadores están listos |
-| `roundResult` | `{result, winner, scores, matchWinner}` | Resultado de la ronda |
-| `nextRoundStarted` | `{roomId, room}` | Nueva ronda iniciada |
-| `gameReset` | `{roomId, room}` | El juego ha sido reseteado |
-| `error` | `mensaje` | Error en la operación |
+| `roomsUpdate` | `{roomId: {...}}` | Updated list of available rooms |
+| `roomUpdate` | `{roomId, room, yourRole}` | Room state has changed |
+| `userJoined` | `{userId, username}` | A new user joined the lobby |
+| `gameStart` | `room` | Game starts with 2 players |
+| `playerReady` | `{roomId, readyCount, totalPlayers}` | A player has made their move |
+| `bothPlayersReady` | `room` | Both players are ready |
+| `moveResult` | `{result, move, fen, scores, gameOver}` | Move result and game state |
+| `gameReset` | `{roomId, room}` | Game has been reset |
+| `error` | `message` | Error in operation |
 
-## 🔄 Flujo de Juego
+## 🔄 Game Flow
 
-1. **Conexión**: Usuario se conecta y entra al lobby
-2. **Creación/Unión**: Crea una sala nueva o se une a una existente
-3. **Espera**: Si la sala tiene 1 jugador, espera al segundo
-4. **Juego Iniciado**: Cuando hay 2 jugadores, el juego comienza
-5. **Elecciones**: Cada jugador elige Rock, Paper o Scissors
-6. **Reveal**: Se revelan las elecciones y se determina el ganador
-7. **Puntuación**: Se actualiza la puntuación (Best of 3)
-8. **Siguiente Ronda/Fin**: Si alguien llega a 2 victorias, termina; si no, nueva ronda
+1. **Connection**: User connects and enters lobby
+2. **Create/Join**: Create a new room or join an existing one
+3. **Wait**: If room has 1 player, wait for second player
+4. **Game Started**: When there are 2 players, game begins
+5. **Moves**: Each player makes chess moves
+6. **Validation**: Server validates moves and updates board
+7. **Check/Checkmate**: Game detects check and checkmate conditions
+8. **Win/Continue**: If someone wins, game ends; otherwise, continue playing
 
-## 📊 Estructura de Datos
+## 📊 Data Structure
 
-### Room (Sala)
+### Room
 ```javascript
 {
-  id: string,                    // ID único de la sala
+  id: string,                    // Unique room ID
   players: {
     socketId: {
-      username: string,          // Nombre del jugador
-      choice: string | null,     // 'rock' | 'paper' | 'scissors' | null
-      ready: boolean             // ¿Ha hecho su elección?
+      username: string,          // Player name
+      color: 'white' | 'black',  // Assigned color
+      ready: boolean             // Is ready to play?
     }
   },
-  spectators: { socketId: username },  // Espectadores de la sala
-  roundsPlayed: number,          // Rondas jugadas
-  scores: { socketId: number },  // Puntuación de cada jugador
+  spectators: { socketId: username },  // Spectators in the room
+  board: string,                 // FEN notation for chess position
+  turn: 'white' | 'black',       // Current turn
   status: string,                // 'waiting' | 'playing' | 'finished'
-  roundRevealed: boolean         // ¿Fue revelada esta ronda?
+  moves: string[]                 // Move history
 }
 ```
 
-## 🎯 Ejemplo de Sesión
+## 🎯 Session Example
 
-1. **Alex** se conecta y crea una sala
-   - Sala: `room_abc123`, Status: `waiting`
-   - Alex es el único jugador
+1. **Alex** connects and creates a room
+   - Room: `room_abc123`, Status: `waiting`
+   - Alex is assigned White
 
-2. **Jordan** se une a la misma sala
-   - Sala: `room_abc123`, Status: `playing` (2 jugadores)
-   - Se envía `gameStart` a todos
+2. **Jordan** joins the same room
+   - Room: `room_abc123`, Status: `playing` (2 players)
+   - Jordan is assigned Black
+   - `gameStart` is sent to all
 
-3. **Taylor** se une como espectador
-   - Jordan ya está "full", Taylor se une automáticamente como espectador
+3. **Taylor** joins as spectator
+   - Jordan is already "full", Taylor joins as spectator automatically
    - `yourRole: 'spectator'`
 
-4. **Ronda 1**:
-   - Alex elige Rock 🪨
-   - Jordan elige Scissors ✂️
-   - Resultado: Alex gana (1-0)
+4. **Game starts**:
+   - White (Alex): e4
+   - Black (Jordan): e5
+   - Game continues until checkmate
 
-5. Continúa hasta que alguien llegue a 2 victorias
+## 🎨 Customization
 
-## 🎨 Personalización
+- **Server Port**: Modify `PORT` in `server.js` (default 3000)
+- **Game Rules**: Modify chess logic in `server.js`
+- **Styles**: Edit CSS in `index.html`
+- **Messages**: Localize and translate strings in the client
 
-Puedes personalizar:
-- **Puerto del servidor**: Modifica `PORT` en `server.js` (por defecto 3000)
-- **Formato de juego**: Cambia `maxWins` en la lógica de `revealChoices` en `server.js`
-- **Estilos**: Edita CSS en `index.html`
-- **Mensajes**: Localiza y traduce strings en el cliente
+## 🐛 Troubleshooting
 
-## 🐛 Solución de Problemas
-
-**El puerto 3000 ya está en uso:**
+**Port 3000 is already in use:**
 ```bash
 PORT=3001 npm start
 ```
 
 **OAuth connection failed:**
-- Verifica que `KICK_CLIENT_ID` y `KICK_CLIENT_SECRET` sean correctos
-- Confirma que el `KICK_REDIRECT_URI` coincida con tu registro en Kick
-- Revisa los logs del servidor para más detalles
+- Verify that `KICK_CLIENT_ID` and `KICK_CLIENT_SECRET` are correct
+- Confirm that `KICK_REDIRECT_URI` matches your registration on Kick
+- Check server logs for more details
 
 **Socket.IO connection issues:**
-- Asegúrate de que el servidor está ejecutándose: `npm start`
-- Verifica la consola del navegador para errores
-- Comprueba que CORS está correctamente configurado
+- Make sure the server is running: `npm start`
+- Check browser console for errors
+- Verify CORS is correctly configured
 
-## 📝 Notas Importantes
+## 📝 Important Notes
 
-- Las elecciones se ocultan hasta que ambos jugadores estén listos
-- Los espectadores ven "?" en lugar de las elecciones reales
-- El servidor usa PKCE para máxima seguridad en OAuth
-- Las salas se eliminan automáticamente cuando están vacías
-- Best of 3 significa: primero en ganar 2 rondas gana el partida
+- Moves are hidden until both players have moved
+- Spectators see "?" instead of actual moves
+- Server uses PKCE for maximum security in OAuth
+- Rooms are automatically deleted when empty
+- Standard chess rules apply (en passant, castling, etc.)
 
-## � Licencia
+## 📝 License
 
 ISC
+
+## 🐛 Additional Troubleshooting
 
 **Can't connect to server:**
 - Make sure server is running
@@ -271,4 +272,4 @@ Created with ❤️ for multiplayer gaming
 
 ---
 
-**Enjoy the game! 🎮🪨📄✂️**
+**Enjoy the game! 🎮♟️♕♖**
