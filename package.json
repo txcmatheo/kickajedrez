@@ -1,0 +1,23 @@
+{
+  "name": "rock-paper-scissors-multiplayer",
+  "version": "1.0.0",
+  "description": "Multiplayer Rock Paper Scissors Best of 3 Game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "echo 'Static site - no build needed'",
+    "output-directory": "."
+  },
+  "keywords": ["game", "rock", "paper", "scissors"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.5.4",
+    "node-fetch": "^2.6.7"
+  },
+  "devDependencies": {
+    "@vercel/node": "^3.0.0"
+  }
+}
